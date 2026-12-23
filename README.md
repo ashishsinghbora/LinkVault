@@ -1,229 +1,211 @@
 <div align="center">
 
-# LINKVAULT
+<img src="./public/favicon.svg" alt="LinkVault Logo" width="72" />
 
-### Your identity. Your links. Your infrastructure.
+# LinkVault
 
-**A privacy-first, open-source personal digital identity and link management platform for engineers, researchers, and creators.**
+**Privacy-first, static personal identity and link management platform with a local-only visual Studio.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00f59b.svg?style=flat-square)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![React 18](https://img.shields.io/badge/React-18.3-61dafb.svg?style=flat-square&logo=react)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8.svg?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-22272e.svg?style=flat-square&logo=github)](https://pages.github.com/)
-[![Privacy: Zero Tracking](https://img.shields.io/badge/Telemetry-Zero_Tracking-00f59b.svg?style=flat-square)](docs/ARCHITECTURE.md)
-[![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/A11y-WCAG_2.2_AA-cyan.svg?style=flat-square)](docs/ARCHITECTURE.md)
+[![CI Checks](https://github.com/ashishsinghbora/LinkVault/actions/workflows/checks.yml/badge.svg)](https://github.com/ashishsinghbora/LinkVault/actions/workflows/checks.yml)
+[![Deploy Pages](https://github.com/ashishsinghbora/LinkVault/actions/workflows/deploy.yml/badge.svg)](https://github.com/ashishsinghbora/LinkVault/actions/workflows/deploy.yml)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-18.3-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.4.6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 
-[Live Demo](https://ashishsinghbora.github.io/LinkVault) • [Architecture Guide](docs/ARCHITECTURE.md) • [Configuration Reference](docs/CONFIGURATION.md) • [Deployment Manual](docs/DEPLOYMENT.md)
-
----
+[Live Demo](https://ashishsinghbora.github.io/LinkVault) • [Architecture](docs/ARCHITECTURE.md) • [Configuration](docs/CONFIGURATION.md) • [Deployment](docs/DEPLOYMENT.md) • [Security](SECURITY.md) • [Contributing](CONTRIBUTING.md)
 
 </div>
 
-## ✦ Why LinkVault?
+---
 
-Most link-in-bio services are generic consumer templates bloated with tracking pixels, aggressive advertisements, paywalled styling tiers, and vendor lock-in.
+## Overview
 
-**LinkVault is different.** It is engineered as a **Digital Signal Deck**—a high-assurance, precision technical headquarters where developers, security researchers, system architects, and creators can publish their verified identities, open-source repositories, research papers, and communication channels.
+Most link-in-bio tools rely on hosted databases, tracking scripts, and paywalled customization. **LinkVault** replaces them with a static React + TypeScript site backed by a single Zod-validated JSON file (`src/data/profile.json`), deployable directly to GitHub Pages with zero runtime backend.
 
-- **100% Free & Open Source**: No subscriptions, no artificial paywalls.
-- **Privacy-First**: Zero tracking cookies, no Google Analytics, no third-party beaconing.
-- **Static Hosting Compatible**: Compiles to pure static assets deployable entirely on **GitHub Pages Free**.
-- **Local Visual Studio**: Edit your profile visually in your browser with real-time preview and safe atomic writes to your local `profile.json`. No secrets or tokens needed.
-- **Excluded Admin Surface**: The local visual Studio is never bundled into production builds, guaranteeing that no administrative code or write APIs are exposed publicly.
+To edit content without touching raw JSON, LinkVault ships a **local-only visual Studio** (`studio.html`) powered by a Vite dev-server middleware plugin (`scripts/vite-studio-plugin.ts`). Production builds (`vite build`) explicitly compile only `index.html` so Studio code and disk-write endpoints are excluded from deployed artifacts.
 
 ---
 
-## ✦ Visual Identity: "The Digital Signal Deck"
+## Key Features
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ // LINKVAULT                                       [ THEME ] [ SHARE ] │
-├────────────────────────────────────────────────────────────────────────┤
-│                                                                        │
-│                      ┌─────────────┐                                   │
-│                      │   [ AB ]    │  ● AVAILABLE FOR CONSULTING       │
-│                      └─────────────┘                                   │
-│                     Ashish Singh Bora  ✔                               │
-│        Systems & Security Engineer • Open Source Architect             │
-│                 Bengaluru, India • UTC+5:30                            │
-│                                                                        │
-│            [ GitHub ] [ X ] [ LinkedIn ] [ Bluesky ]                   │
-│                                                                        │
-│   ┌───────────────────────────┐     ┌──────────────────────────────┐   │
-│   │ ⚡ FEATURED: LinkVault     │     │ ⚡ FEATURED: Sentinel EASM   │   │
-│   │ Privacy-first signal deck │     │ Attack surface monitor       │   │
-│   └───────────────────────────┘     └──────────────────────────────┘   │
-│                                                                        │
-│   ▼ // DIRECTORY: Core Work & Identity                                 │
-│   ├── [Shield] LinkVault Repository ......................... [v1.0] ↗ │
-│   ├── [Code]   Open Source Repositories ................... [Active] ↗ │
-│   └── [Key]    GPG Public Key & Keybase ................... [SECURE] ↗ │
-│                                                                        │
-│   ▼ // DIRECTORY: Research & Technical Publications                    │
-│   ├── [Doc]    Modern Attack Surface Monitoring (EASM) ...... [READ] ↗ │
-│   └── [Paper]  MailRadar Protocol Telemetry Analysis ......... [RFC] ↗ │
-│                                                                        │
-│   ▼ // DIRECT COMMUNICATION CHANNELS                                   │
-│   ├── Primary Email: ashishsinghbora@users.noreply.github.com          │
-│   └── GPG Key: 9F8B 32C1 4A5D 7E6F 1B2C 3D4E 5F6A 7B8C 9D0E 1F2A      │
-│                                                                        │
-└────────────────────────────────────────────────────────────────────────┘
-```
+### Public Site (`index.html` → `dist/`)
+- **Profile Hero & Contact Channels:** Verified identity display, social links, availability status, QR share modal, and privacy modal.
+- **Featured Links & Directory Collections:** Grouped links with search filtering, command palette (`CommandPalette.tsx`), and accent/theme switching (`useTheme.ts`).
+- **Project, Certification, Education & Media Sections:** Structured sections driven directly by `profile.json`.
+- **Interactive 3D Scene & Skills Constellation:** Optional Three.js WebGL scene (`src/scenes/IdentityScene.tsx`) with reduced-motion, visibility, and quality hooks (`useReducedMotion`, `useSceneVisibility`, `useSceneQuality`) plus a fallback (`SceneFallback.tsx`).
+- **Static GitHub Activity Snapshot:** Displays data fetched offline via `npm run fetch:github` into `src/data/github-activity.json` (no runtime tracking or third-party beacons).
 
-- **Canvas**: Deep graphite/obsidian (`#07090b` / `#0d1117`) with refined surface layers.
-- **Accents**: Electric Mint (`#00f59b`), Cyber Cyan (`#00e5ff`), Emerald, Amber, and Violet.
-- **Typography**: Precision monospace metadata (`JetBrains Mono`) paired with modern sans-serif headings (`Inter`).
-- **Responsive Mastery**: Seamless across mobile phones (320px–430px), tablets (768px–1024px), laptops (1280px–1440px), 4K displays (2560px), and televisions.
+### Local Visual Studio (`studio.html` — dev only)
+- **11 Editing Tabs:** Overview, Identity, Socials, Collections, Projects, Credentials, Media, Appearance, SEO, Export, and Raw JSON.
+- **Live Device Preview:** Side-by-side preview (`DevicePreview.tsx`).
+- **Atomic Disk Writes & Backups:** Local Vite middleware validates against `src/lib/schema.ts` before writing `src/data/profile.json` and maintaining backups.
+
+> **Status:** Core public site, Studio middleware, Zod schema validator, unit tests, and GitHub Pages workflows are **implemented and tested** (`npm run validate`, `npm run typecheck`, `npm test`, `npm run build`).
 
 ---
 
-## ✦ Local Visual Studio: Visual Editing Without Coding
+## Architecture
 
-You never have to manually edit JSON syntax or touch React code just to add a social link or publication.
+```mermaid
+flowchart LR
+    subgraph LocalDev["Local Development Only (127.0.0.1:5173)"]
+        StudioUI["Studio UI\n(studio.html / 11 Tabs)"]
+        Plugin["Vite Studio Plugin\n(scripts/vite-studio-plugin.ts)"]
+        StudioUI -->|"Validated Save Request"| Plugin
+        Plugin -->|"Atomic Write"| ProfileJSON["src/data/profile.json"]
+    end
 
-```bash
-npm run studio
+    subgraph Build["Build Pipeline (vite.config.ts)"]
+        GHScript["scripts/fetch-github-activity.js"] --> GHData["src/data/github-activity.json"]
+        ProfileJSON --> Validator["scripts/validate-profile.js\n(Zod Schema)"]
+        Validator --> ViteBuild["vite build\n(index.html ONLY)"]
+        GHData --> ViteBuild
+        ViteBuild --> Dist["dist/\n(Pure Static Assets)"]
+    end
+
+    subgraph Deploy["Hosting"]
+        Dist --> GHPages["GitHub Pages\n(.github/workflows/deploy.yml)"]
+        GHPages --> Visitor["Visitor Browser\n(Zero Tracking / No Admin Surface)"]
+    end
 ```
 
-Opens the local visual management studio at:
-```
-http://127.0.0.1:5173/studio.html
-```
-
-### Studio Capabilities:
-1. **Interactive Live Preview**: Real-time side-by-side preview with instant device switching (Phone, Tablet, Laptop, Fill).
-2. **Atomic Writes to Disk**: Clicking **Save Profile** writes validated configuration directly to `src/data/profile.json` via local Vite dev middleware.
-3. **Automatic Backups**: Creates `src/data/profile.backup.json` before saving.
-4. **Undo / Redo**: Full history stack with keyboard shortcuts (`Ctrl+Z`, `Ctrl+Y`).
-5. **Drag-and-Drop & Keyboard Ordering**: Easily rearrange links, collections, and projects.
-6. **Turnkey Disaster Recovery**: Export offline JSON backups, import existing backups with schema validation, or reset to demo data.
+### Build-Time Security Boundary
+`vite.config.ts` sets `rollupOptions.input` exclusively to `index.html` and only registers `studioPlugin()` when `command === 'serve'`, binding the dev server to `127.0.0.1`. Neither `studio.html` nor any write handler enters `dist/`.
 
 ---
 
-## ✦ Getting Started
+## Technology Stack
 
-### 1. Clone & Install
-```bash
-git clone https://github.com/ashishsinghbora/LinkVault.git
-cd LinkVault
-npm install
-```
-
-### 2. Run the Development Website
-```bash
-npm run dev
-# Opens public site at http://127.0.0.1:5173
-```
-
-### 3. Open the Visual Studio
-```bash
-npm run studio
-# Opens http://127.0.0.1:5173/studio.html
-```
-
-### 4. Build for Production
-```bash
-npm run build
-# Compiles static site to dist/ (Studio is excluded)
-```
+| Layer | Technology | Implementation |
+| :--- | :--- | :--- |
+| Language | TypeScript `^5.7.3` | Strict typechecking (`npm run typecheck`) |
+| UI Framework | React `^18.3.1` | Public deck (`src/`) and Studio (`studio/`) |
+| Styling | Tailwind CSS `^3.4.17` | Design tokens, responsive layouts, themes |
+| 3D / Visuals | Three.js `^0.187.0`, Lucide React `^1.16.0`, QRCode `^1.5.4` | WebGL core scene, icons, QR sharing |
+| Validation | Zod `^3.24.2` | Shared profile schema (`src/lib/schema.ts`) |
+| Build & Dev | Vite `^6.4.6`, `@vitejs/plugin-react` `^4.3.4` | Dual dev entrypoints; single prod entrypoint |
+| Testing | Vitest `^4.1.12`, Testing Library, jsdom `^26.0.0`, Playwright `^1.50.1` | Unit tests (`tests/unit/`) & E2E (`tests/e2e/`) |
+| CI / Deploy | GitHub Actions (`checks.yml`, `deploy.yml`) | Validation, typecheck, tests, GitHub Pages |
 
 ---
 
-## ✦ Deploying to GitHub Pages
+## Project Structure
 
-LinkVault includes a fully configured GitHub Actions workflow (`.github/workflows/deploy.yml`).
-
-### Setup in 60 Seconds:
-1. **Fork** or push this repository to GitHub.
-2. In your GitHub repository, open **Settings** → **Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Push any change to your `main` branch. GitHub Actions will validate your profile, run all tests, build the site, and publish your URL!
-
-LinkVault automatically configures the Vite base path for both project sites (`username.github.io/LinkVault/`) and user sites (`username.github.io/`).
-
----
-
-## ✦ Project Structure
-
-```
-linkvault/
-├── .github/
-│   └── workflows/
-│       ├── deploy.yml          # GitHub Pages CI/CD workflow
-│       └── checks.yml          # Pull request validation checks
+```text
+LinkVault/
+├── .github/workflows/
+│   ├── checks.yml                  # PR/branch CI (validate, typecheck, test, build)
+│   └── deploy.yml                  # GitHub Pages deployment
 ├── docs/
-│   ├── ARCHITECTURE.md         # Technical architecture specification
-│   ├── CONFIGURATION.md        # Complete profile.json schema reference
-│   └── DEPLOYMENT.md           # Step-by-step GitHub Pages & custom domain guide
-├── public/
-│   ├── favicon.svg             # Vector brand icon
-│   ├── og-image.svg            # Social share card
-│   ├── robots.txt              # Search engine crawler directives
-│   ├── sitemap.xml             # XML sitemap
-│   └── site.webmanifest        # PWA web manifest
+│   ├── ARCHITECTURE.md             # Technical architecture guide
+│   ├── CONFIGURATION.md            # profile.json schema reference
+│   └── DEPLOYMENT.md               # GitHub Pages & custom domain guide
+├── public/                         # favicon.svg, og-image.svg, robots.txt, sitemap.xml
 ├── scripts/
-│   ├── validate-profile.js     # Standalone CLI profile validator
-│   └── vite-studio-plugin.ts   # Local-only Vite dev server Studio API
+│   ├── fetch-github-activity.js    # Populates src/data/github-activity.json
+│   ├── validate-profile.js         # Standalone Zod CLI validator
+│   └── vite-studio-plugin.ts       # Local-only dev middleware API
 ├── src/
-│   ├── components/
-│   │   ├── layout/             # Navbar, Footer
-│   │   ├── profile/            # ProfileHero, ContactSection
-│   │   ├── links/              # FeaturedSection, LinkCollections
-│   │   ├── projects/           # ProjectShowcase
-│   │   └── shared/             # BrandIcon, IconRenderer, SearchBar, Modals
-│   ├── data/
-│   │   └── profile.json        # Central profile configuration
-│   ├── hooks/                  # useTheme hook
-│   ├── lib/
-│   │   └── schema.ts           # Zod schema validation & defaults
-│   ├── styles/                 # Tailwind CSS tokens
-│   ├── types/                  # TypeScript interface definitions
-│   ├── App.tsx                 # Root application component
-│   └── main.tsx                # Public entry point
+│   ├── components/                 # github/, layout/, links/, media/, profile/, projects/, shared/, skills/
+│   ├── data/                       # profile.json, github-activity.json
+│   ├── hooks/                      # useReducedMotion, useSceneQuality, useSceneVisibility, useTheme
+│   ├── lib/schema.ts               # Zod schema definitions & defaults
+│   ├── scenes/                     # IdentityScene, DynamicIdentityScene, SceneFallback, spatialNodes
+│   ├── styles/index.css            # Tailwind styles and CSS variables
+│   ├── types/profile.ts            # TypeScript interfaces
+│   ├── App.tsx                     # Public deck root
+│   └── main.tsx                    # Public entrypoint
 ├── studio/
-│   ├── components/             # StudioSidebar, DevicePreview
-│   ├── pages/                  # 9 Studio management tabs
-│   ├── StudioApp.tsx           # Studio root application
-│   └── main.tsx                # Studio entry point
+│   ├── components/                 # DevicePreview, StudioSidebar
+│   ├── pages/                      # 11 tab views (Overview..RawJson)
+│   ├── StudioApp.tsx               # Local Studio root
+│   └── main.tsx                    # Studio entrypoint
 ├── tests/
-│   ├── e2e/
-│   │   └── responsive.spec.ts  # Playwright 10-viewport responsive tests
-│   └── unit/
-│       ├── schema.test.ts      # Zod schema & validation unit tests
-│       ├── components.test.tsx # UI component unit tests
-│       └── studio-api.test.ts  # Atomic write & security unit tests
-├── index.html                  # Public website HTML entry
-├── studio.html                 # Local development Studio HTML entry
-├── vite.config.ts              # Vite configuration (excludes studio in prod)
-├── tailwind.config.js          # Design System token configuration
-├── tsconfig.json               # TypeScript strict configuration
+│   ├── unit/                       # schema, components, observatory, studio-api tests
+│   └── e2e/                        # Playwright responsive tests
+├── index.html                      # Production HTML entry
+├── studio.html                     # Local-only Studio HTML entry
+├── vite.config.ts                  # Build & dev server config (host: 127.0.0.1)
 └── package.json
 ```
 
 ---
 
-## ✦ Quality Assurance & Testing
+## Installation & Quick Start
 
-LinkVault enforces automated quality gates:
+### Prerequisites
+- Node.js 20+ (matches `.github/workflows/checks.yml`)
+- npm
+
+### Commands
 
 ```bash
-# 1. Run profile schema validation
+# 1. Clone and install
+git clone https://github.com/ashishsinghbora/LinkVault.git
+cd LinkVault
+npm ci
+
+# 2. Start public site in dev mode (http://127.0.0.1:5173)
+npm run dev
+
+# 3. Open the local visual Studio (http://127.0.0.1:5173/studio.html)
+npm run studio
+
+# 4. Run full verification suite
 npm run validate
-
-# 2. Run TypeScript strict typecheck
 npm run typecheck
-
-# 3. Run Vitest unit & integration test suite
 npm test
 
-# 4. Run Playwright end-to-end responsive tests
-npm run test:e2e
+# 5. Build production static bundle into dist/
+npm run build
 ```
+
+### Scripts Reference
+
+| Script | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start Vite dev server bound to `127.0.0.1:5173` |
+| `npm run studio` | Start Vite dev server and open `/studio.html` |
+| `npm run validate` | Validate `src/data/profile.json` via `scripts/validate-profile.js` |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm test` | Run Vitest unit suite (`tests/unit/`) |
+| `npm run test:coverage` | Run Vitest with coverage |
+| `npm run test:e2e` | Run Playwright E2E suite (`tests/e2e/`) |
+| `npm run fetch:github` | Refresh `src/data/github-activity.json` |
+| `npm run build` | Typecheck and compile `index.html` into `dist/` |
+| `npm run preview` | Preview built `dist/` bundle locally |
 
 ---
 
-## ✦ License
+## Deployment
 
-LinkVault is licensed under the [MIT License](LICENSE).  
-Engineered with precision for the open-source engineering community.
+GitHub Pages deployment is automated via `.github/workflows/deploy.yml`:
+1. Push or fork the repository to GitHub.
+2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main`. `vite.config.ts` computes `base` automatically from `GITHUB_REPOSITORY` (or `VITE_BASE_PATH` if overridden).
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for custom domain setup.
+
+---
+
+## Security & Privacy
+
+- **Zero runtime analytics:** No tracking cookies or third-party telemetry scripts in `dist/`.
+- **Admin isolation:** `studioPlugin()` only mounts under `command === 'serve'`, and `studio.html` is excluded from `rollupOptions.input`.
+- **Loopback dev binding:** `server.host` is pinned to `'127.0.0.1'`.
+- **Schema validation:** Both CLI validation and Studio writes validate data against `src/lib/schema.ts`.
+- Report security issues following [SECURITY.md](SECURITY.md).
+
+---
+
+## Contributing & Governance
+
+- [Contributing Guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+- [Security Policy](SECURITY.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
